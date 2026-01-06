@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,serif}
+body{background:black;color:white;overflow:hidden}
+
+/* Scenes */
+.scene{
+position:absolute;
+width:100%;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+transition:opacity 1s;
+}
+.hidden{opacity:0;pointer-events:none}
+
+/* Text */
+h1{
+font-style:italic;
+color:gold;
+font-size:2.6rem;
+text-shadow:0 0 25px gold;
+}
+p{
+max-width:520px;
+line-height:1.7;
+font-size:1.05rem;
+}
+
+/* Buttons */
+button{
+margin-top:25px;
+padding:14px 34px;
+border:none;
+border-radius:30px;
+background:#ec4899;
+color:white;
+cursor:pointer;
+font-size:1rem;
+box-shadow:0 0 20px #ec4899;
+}
+
+/* Zoom */
+.zoom{animation:zoom 1.5s forwards}
+@keyframes zoom{to{transform:scale(1.2)}}
+
+/* Layout */
+.row{
+display:flex;
+gap:30px;
+align-items:center;
+padding:20px;
+}
+
+/* Cake */
+.cake{
+width:240px;
+height:120px;
+background:#4b1d1d;
+border-radius:15px;
+position:relative;
+box-shadow:0 0 30px #5a1f1f;
+}
+.candle{
+width:8px;
+height:40px;
+background:white;
+position:absolute;
+top:-40px;
+opacity:0;
+}
+.c1{left:60px}
+.c2{left:116px}
+.c3{left:172px}
+.flame{
+width:14px;
+height:14px;
+background:orange;
+border-radius:50%;
+position:absolute;
+top:-18px;
+left:-3px;
+animation:flicker .5s infinite alternate;
+}
+@keyframes flicker{to{transform:scale(1.2)}}
+
+/* Smoke */
+.smoke{
+position:absolute;
+width:18px;
+height:18px;
+background:rgba(200,200,200,.7);
+border-radius:50%;
+top:-30px;
+left:-6px;
+animation:smokeUp 2.5s forwards;
+}
+@keyframes smokeUp{
+to{
+transform:translateY(-60px) scale(2);
+opacity:0;
+}
+}
+
+/* Balloons */
+.balloon{
+position:absolute;
+bottom:-150px;
+width:60px;
+height:80px;
+border-radius:50%;
+animation:floatUp linear infinite;
+}
+.balloon::after{
+content:"";
+width:2px;
+height:40px;
+background:white;
+position:absolute;
+left:50%;
+top:80px;
+}
+@keyframes floatUp{to{transform:translateY(-120vh)}}
+
+/* Particles */
+.particle{
+position:absolute;
+width:6px;
+height:6px;
+background:gold;
+border-radius:50%;
+opacity:.7;
+animation:floatParticle linear infinite;
+}
+@keyframes floatParticle{to{transform:translateY(-110vh)}}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="song.mp3"></audio>
+
+<!-- Scene 1 -->
+<div id="s1" class="scene">
+<h1>Start the Song 🎵</h1>
+<button onclick="startSong()">Start</button>
+</div>
+
+<!-- Scene 2 -->
+<div id="s2" class="scene hidden">
+<h1 id="zoomText">Happy Birthday Janab</h1>
+<button onclick="goMessage()">Start Your Birthday</button>
+</div>
+
+<!-- Scene 3 -->
+<div id="s3" class="scene hidden">
+<div class="row">
+<img src="photo.jpg" width="200" style="border-radius:20px;box-shadow:0 0 20px gold">
+<p>
+<b>HAPPY BIRTHDAY, Cuz 🎉</b><br><br>
+I hope this year brings you endless happiness, love, and peace.
+May Allah give you everything you want in life.
+It doesn’t matter whether I’m there with you or not — I am always with you.
+I will always listen to your problems and try my best to fix them for you.
+<br><br>
+Maybe things are hard for both of us right now, but trust me, the future will be better.
+We will make it better together.
+I also wish that you never stop trusting — and I know you won’t.
+<br><br>
+I thank God for giving me such a beautiful cousin and such a beautiful partner in this journey.
+It’s your day, so enjoy it as much as you can.
+And remember, I’m always here to disturb you 😄
+<br><br>
+<b>Your cousin and someone special — HASSAAN</b>
+</p>
+</div>
+
+<button id="kissBtn" onclick="kissStep()">I’ll take a kiss as a thanks 💋</button>
+</div>
+
+<!-- Scene 4 -->
+<div id="s4" class="scene hidden">
+<div class="cake">
+<div class="candle c1"></div>
+<div class="candle c2"></div>
+<div class="candle c3"></div>
+</div>
+
+<h1 style="margin-top:40px">HAPPY 17TH BIRTHDAY 🎉</h1>
+<button id="blowBtn" onclick="blowCandles()">Blow the candles 🕯️</button>
+<h1 id="wishText" class="hidden" style="margin-top:30px;font-size:1.8rem">
+And now close your eyes and make a wish ✨
+</h1>
+</div>
+
+<script>
+const music=document.getElementById("music");
+let kissCount=0;
+
+/* Start */
+function startSong(){
+music.play();
+s1.classList.add("hidden");
+s2.classList.remove("hidden");
+addBalloons(s2,12);
+}
+
+/* Zoom */
+function goMessage(){
+zoomText.classList.add("zoom");
+setTimeout(()=>{
+s2.classList.add("hidden");
+s3.classList.remove("hidden");
+},1500);
+}
+
+/* Kiss steps */
+function kissStep(){
+kissCount++;
+const btn=document.getElementById("kissBtn");
+if(kissCount===1) btn.textContent="One more 😘";
+else if(kissCount===2) btn.textContent="One last 😌";
+else{
+s3.classList.add("hidden");
+s4.classList.remove("hidden");
+lightCandles();
+addBalloons(s4,14);
+}
+}
+
+/* Light candles */
+function lightCandles(){
+document.querySelectorAll(".candle").forEach((c,i)=>{
+setTimeout(()=>{
+c.style.opacity=1;
+const flame=document.createElement("div");
+flame.className="flame";
+c.appendChild(flame);
+},i*700);
+});
+}
+
+/* Blow candles */
+function blowCandles(){
+document.querySelectorAll(".flame").forEach(f=>{
+f.style.opacity=0;
+
+const smoke=document.createElement("div");
+smoke.className="smoke";
+f.parentElement.appendChild(smoke);
+});
+
+blowBtn.style.display="none";
+
+setTimeout(()=>{
+wishText.classList.remove("hidden");
+},2000);
+}
+
+/* Balloons */
+function addBalloons(target,count){
+for(let i=0;i<count;i++){
+const b=document.createElement("div");
+b.className="balloon";
+b.style.left=Math.random()*100+"vw";
+b.style.background=`hsl(${Math.random()*360},70%,60%)`;
+b.style.animationDuration=8+Math.random()*6+"s";
+target.appendChild(b);
+}
+}
+
+/* Particles */
+for(let i=0;i<26;i++){
+const p=document.createElement("div");
+p.className="particle";
+p.style.left=Math.random()*100+"vw";
+p.style.animationDuration=6+Math.random()*6+"s";
+document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>
